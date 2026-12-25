@@ -15,6 +15,7 @@
 
 #include <chrono>
 #include <cstdint>
+#include <filesystem>
 
 #include "openrac/guest.h"
 #include "program/options.h"
@@ -164,5 +165,16 @@ int check_levels(const fs::path& levels, const fs::path& mods = {});
 
 // Loads the part of the game built from the player's disc (asm_part.cpp), where there is one.
 void load_asm_part(const Options& o);
+
+#if defined(OPENRAC_IOS)
+// The command line of a game started from the home screen: --data in the app's Documents and
+// Documents/args.txt's arguments, after those the program was given (ios_launch.cpp).
+void ios_arguments(int& argc, char**& argv);
+#endif
+#if defined(OPENRAC_IOS) && defined(OPENRAC_IOS_SETUP)
+// When DATA has no game yet, the screen that makes it from the player's disc image, until it has
+// (ios_setup.mm).
+void ios_setup(const std::filesystem::path& documents, const std::filesystem::path& data);
+#endif
 
 }  // namespace openrac::program

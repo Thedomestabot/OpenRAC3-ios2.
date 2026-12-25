@@ -368,6 +368,11 @@ if(NOT TARGET openrac_vulkan)
   if(ANDROID)
     target_compile_definitions(openrac_vulkan PUBLIC VK_USE_PLATFORM_ANDROID_KHR)
   endif()
+  if(OPENRAC_IOS)
+    # MoltenVK is in the program (IOS.cmake) and defines the function vkGetInstanceProcAddr, which
+    # SDL looks up by name; volk's pointer of that name would be taken for it.
+    target_compile_definitions(openrac_vulkan PUBLIC vkGetInstanceProcAddr=openrac_volk_vkGetInstanceProcAddr)
+  endif()
   target_link_libraries(openrac_vulkan PUBLIC ${CMAKE_DL_LIBS})
   if(MSVC AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     target_compile_options(openrac_vulkan PRIVATE /w)

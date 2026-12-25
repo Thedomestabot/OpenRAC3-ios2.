@@ -1,123 +1,80 @@
-<h1 align="center">
-  <a href="https://openrac.dev/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/openrac-logo-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="docs/assets/openrac-logo-light.svg">
-      <img src="docs/assets/openrac-logo-dark.svg" alt="OpenRAC" width="440">
-    </picture>
-  </a>
-</h1>
+<h1 align="center">OpenRAC: Up Your Arsenal for iPhone and iPad</h1>
 
 <p align="center">
-  <strong>Ratchet &amp; Clank on PC, natively.</strong><br>
-  The PlayStation 2 games, decompiled back into C and rebuilt for Windows, macOS, Linux and Android.
+  <strong>Ratchet &amp; Clank: Up Your Arsenal on your iPhone and iPad, running natively.</strong><br>
+  The PS2 game, decompiled back into C and built for iOS with Metal. Not an emulator.
 </p>
 
 <p align="center">
-  <a href="https://git.openrac.dev/OpenRAC/OpenRAC/releases"><img src="https://img.shields.io/badge/download-git.openrac.dev-e8a317?logo=forgejo&logoColor=white" alt="Download the launcher"></a>
-  <a href="https://ci.openrac.dev/repos/1"><img src="https://ci.openrac.dev/api/v1/badges/1/status.svg?branch=develop" alt="Checks"></a>
-  <a href="https://openrac.dev/"><img src="https://img.shields.io/badge/website-openrac.dev-e8a317" alt="openrac.dev"></a>
-  <a href="https://discord.gg/Sfd2B54PDG"><img src="https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white" alt="Join us on Discord"></a>
+  <a href="https://github.com/Thedomestabot/OpenRAC3-ios2./actions/workflows/ios-release.yml"><img src="https://github.com/Thedomestabot/OpenRAC3-ios2./actions/workflows/ios-release.yml/badge.svg" alt="iOS IPA build"></a>
+  <a href="https://github.com/OpenRAC/OpenRAC"><img src="https://img.shields.io/badge/based%20on-OpenRAC-e8a317" alt="Based on OpenRAC"></a>
+  <a href="https://git.openrac.dev/OpenRAC/rac3-decomp"><img src="https://img.shields.io/badge/decomp-rac3--decomp-e8a317" alt="rac3-decomp"></a>
 </p>
 
 <p align="center">
-  <a href="#play">Play</a> ·
-  <a href="#progress">Progress</a> ·
-  <a href="#make-mods">Make mods</a> ·
-  <a href="#help-out">Help out</a> ·
-  <a href="docs/README.md">Docs</a>
+  <a href="#install">Install</a> ·
+  <a href="port/ios/README.md">Build it yourself</a> ·
+  <a href="#add-your-game">Add your game</a> ·
+  <a href="#playing">Playing</a> ·
+  <a href="#credits">Credits</a>
 </p>
 
-> [!IMPORTANT]
-> **OpenRAC has moved to [git.openrac.dev](https://git.openrac.dev/OpenRAC/OpenRAC)**
->
-> - **Pull requests:** [sign in](https://git.openrac.dev/user/login) with your Discord or GitHub account
-> - **Downloads:** [releases on git.openrac.dev](https://git.openrac.dev/OpenRAC/OpenRAC/releases)
+## What is this?
 
-<p align="center">
-  <img src="docs/assets/launcher.gif" alt="The OpenRAC launcher in use: Ratchet &amp; Clank's page with its saves and help, the Mods tab and a mod's settings, and Settings" width="720">
-</p>
+This is an iPhone and iPad port of [OpenRAC](https://github.com/OpenRAC/OpenRAC) adapted for **Ratchet & Clank: Up Your Arsenal** (using [rac3-decomp](https://git.openrac.dev/OpenRAC/rac3-decomp) and OpenRAC's pure-C single-player and multiplayer build), based on [SubhanHabib/OpenRAC-iOS](https://github.com/SubhanHabib/OpenRAC-iOS). It runs the actual game code natively on your device. No emulator involved.
 
-## What is OpenRAC?
+- **Supported targets:**
+  - `rac3-ntsc` (default): *Ratchet & Clank: Up Your Arsenal* NTSC-U (`SCUS_973.53`)
+  - `rac3-pal`: *Ratchet & Clank 3* PAL (`SCES_524.56`)
+- **Game files are not included.** You bring your own disc image (`.iso`) and the app sets it up on your device.
 
-OpenRAC brings the PlayStation 2 Ratchet & Clank games to PC as real native games. No emulator.
+## Install
 
-- **Playable now:** Ratchet & Clank (PAL / NTSC).
-- **Playable, not yet tried by players:** Ratchet & Clank's PAL v1.00 and Japanese discs, each built from the same C as PAL v2.00.
-- **Playable now:** Going Commando, from any of its three discs (USA v1.01, USA v2.00 Greatest Hits, Europe's *Locked and Loaded*). Like Ratchet & Clank, the launcher needs only your disc: nothing is built on your computer.
-- **In progress:** Up Your Arsenal, Deadlocked, Size Matters and Secret Agent Clank.
-- **How:** each game is decompiled into C that rebuilds the original exactly, then built for your PC.
-- **No game files included:** models, textures, sound and levels come from your own disc.
+It's not on the App Store. There are two ways to get it on your iPhone or iPad:
 
-## Play
+- **Sideload the IPA.** Every build produces `OpenRAC_rac3-ntsc_<version>_ios.ipa` in [GitHub Actions](https://github.com/Thedomestabot/OpenRAC3-ios2./actions/workflows/ios-release.yml) (and on tagged [releases](https://github.com/Thedomestabot/OpenRAC3-ios2./releases)). Install it with [AltStore](https://altstore.io), [SideStore](https://sidestore.io) or [Sideloadly](https://sideloadly.io), which sign it with your Apple ID.
+- **Build it yourself.** Build it on a Mac and install it signed with your own Apple ID. [port/ios/README.md](port/ios/README.md) walks you through it.
 
-1. [Download the launcher](https://git.openrac.dev/OpenRAC/OpenRAC/releases) and install it.
-2. Open it and pick the folder with your disc images (`.iso` or `.chd`).
-3. Press **Play**.
+Either way you need iOS 17 or newer. On a free Apple ID the app stops opening after 7 days. Re-sign or rebuild it with the same tool/bundle ID, and your saves and game data stay.
 
-The launcher sets your games up for you. Nothing else to install, and no game is ever downloaded.
+## Add your game
 
-**More:** [Supported discs](baserom/README.md) · [Games and versions](games/README.md)
+You need a disc image of *Ratchet & Clank: Up Your Arsenal* matching the build you installed (by default NTSC-U `SCUS_973.53`) as a `.iso` file, plus about 10–12 GB free on your device during setup.
 
-## Progress
+1. Put your `.iso` on your device (AirDrop, iCloud Drive, Files, or the Finder / Apple Devices app)
+2. Open OpenRAC
+3. Tap **Choose disc image…** and pick your `.iso`
+   - If you copied it into the app's folder (Files → On My iPhone → Ratchet & Clank: Up Your Arsenal (NTSC)), you'll get a **Use** button for it instead
+4. Wait while it extracts the disc and builds all 51 levels. Keep the app open while it's working (the screen stays on by itself).
+5. The game starts when it's done.
 
-How much of each game's code is decompiled so far. More on [openrac.dev](https://openrac.dev/#progress).
+If you have the PAL disc (`SCES_524.56`), trigger a build for `rac3-pal` from Actions → `ios-release` → **Run workflow**.
 
-<!-- badges:begin -->
-<!-- Generated by tools/openrac.py tables from games/*/game.json; do not edit. -->
-<table>
-  <tr><th align="left" width="330">Game</th><th align="left" width="200">Project</th><th align="right" width="190">Code decompiled</th></tr>
-  <tr><td>Ratchet &amp; Clank (PAL v2.00)</td><td><a href="https://git.openrac.dev/OpenRAC/rac1-decomp">rac1-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac1-decomp/SCES_509.16"><img src="https://bytematch.dev/OpenRAC/rac1-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCES_509.16&amp;color=ffb443&amp;style=flat-square" alt="Ratchet & Clank (PAL v2.00): code decompiled"></a></td></tr>
-  <tr><td>Ratchet &amp; Clank (NTSC)</td><td><a href="https://github.com/lombyte-project/Lombyte">Lombyte Project</a></td><td align="right"><a href="https://bytematch.dev/lombyte-project/Lombyte/SCUS_971.99"><img src="https://bytematch.dev/lombyte-project/Lombyte.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCUS_971.99&amp;color=ffb443&amp;style=flat-square" alt="Ratchet & Clank (NTSC): code decompiled"></a></td></tr>
-  <tr><td>Ratchet &amp; Clank (PAL v1.00)</td><td><a href="https://git.openrac.dev/OpenRAC/rac1-decomp">rac1-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac1-decomp/SCES_509.16_v1"><img src="https://bytematch.dev/OpenRAC/rac1-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCES_509.16_v1&amp;color=ffb443&amp;style=flat-square" alt="Ratchet & Clank (PAL v1.00): code decompiled"></a></td></tr>
-  <tr><td>Ratchet &amp; Clank (JP)</td><td><a href="https://git.openrac.dev/OpenRAC/rac1-decomp">rac1-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac1-decomp/SCPS_150.37"><img src="https://bytematch.dev/OpenRAC/rac1-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCPS_150.37&amp;color=ffb443&amp;style=flat-square" alt="Ratchet & Clank (JP): code decompiled"></a></td></tr>
-  <tr><td>Going Commando (NTSC v1.01)</td><td><a href="https://git.openrac.dev/OpenRAC/rac2-decomp">rac2-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac2-decomp/SCUS_972.68"><img src="https://bytematch.dev/OpenRAC/rac2-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCUS_972.68&amp;color=ffb443&amp;style=flat-square" alt="Going Commando (NTSC v1.01): code decompiled"></a></td></tr>
-  <tr><td>Going Commando (PAL)</td><td><a href="https://git.openrac.dev/OpenRAC/rac2-decomp">rac2-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac2-decomp/SCES_516.07"><img src="https://bytematch.dev/OpenRAC/rac2-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCES_516.07&amp;color=ffb443&amp;style=flat-square" alt="Going Commando (PAL): code decompiled"></a></td></tr>
-  <tr><td>Going Commando (NTSC v2.00)</td><td><a href="https://git.openrac.dev/OpenRAC/rac2-decomp">rac2-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac2-decomp/SCUS_972.68_v2"><img src="https://bytematch.dev/OpenRAC/rac2-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCUS_972.68_v2&amp;color=ffb443&amp;style=flat-square" alt="Going Commando (NTSC v2.00): code decompiled"></a></td></tr>
-  <tr><td>Up Your Arsenal (NTSC)</td><td><a href="https://git.openrac.dev/OpenRAC/rac3-decomp">rac3-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac3-decomp/SCUS_973.53"><img src="https://bytematch.dev/OpenRAC/rac3-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCUS_973.53&amp;color=ffb443&amp;style=flat-square" alt="Up Your Arsenal (NTSC): code decompiled"></a></td></tr>
-  <tr><td>Up Your Arsenal (PAL)</td><td><a href="https://git.openrac.dev/OpenRAC/rac3-decomp">rac3-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac3-decomp/SCES_524.56"><img src="https://bytematch.dev/OpenRAC/rac3-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCES_524.56&amp;color=ffb443&amp;style=flat-square" alt="Up Your Arsenal (PAL): code decompiled"></a></td></tr>
-  <tr><td>Deadlocked (NTSC)</td><td><a href="https://git.openrac.dev/OpenRAC/rac4-decomp">rac4-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac4-decomp/SCUS_974.65"><img src="https://bytematch.dev/OpenRAC/rac4-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCUS_974.65&amp;color=ffb443&amp;style=flat-square" alt="Deadlocked (NTSC): code decompiled"></a></td></tr>
-  <tr><td>Deadlocked (PAL)</td><td><a href="https://git.openrac.dev/OpenRAC/rac4-decomp">rac4-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac4-decomp/SCES_532.85"><img src="https://bytematch.dev/OpenRAC/rac4-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCES_532.85&amp;color=ffb443&amp;style=flat-square" alt="Deadlocked (PAL): code decompiled"></a></td></tr>
-  <tr><td>Size Matters (NTSC)</td><td><a href="https://git.openrac.dev/OpenRAC/rac5-sm-decomp">rac5-sm-decomp</a></td><td align="right"><a href="https://bytematch.dev/OpenRAC/rac5-sm-decomp/SCUS_976.15"><img src="https://bytematch.dev/OpenRAC/rac5-sm-decomp.svg?mode=shield&amp;label=&amp;measure=matched_code_percent&amp;version=SCUS_976.15&amp;color=ffb443&amp;style=flat-square" alt="Size Matters (NTSC): code decompiled"></a></td></tr>
-</table>
-<!-- badges:end -->
+If something goes wrong, check `setup.log` in Files → On My iPhone → OpenRAC → `data`.
 
-## Make mods
+## Playing
 
-The launcher's **Mods** tab adds mods and opens your levels in [OpenRAC Editor](https://git.openrac.dev/OpenRAC/openrac-editor) to edit them.
+- Hold it sideways
+- Touch the screen to bring up the touch controls
+- Or connect a controller: MFi, Xbox, DualShock 4 and DualSense all work
 
-<p>
-  <img src="docs/assets/mods.jpg" alt="The OpenRAC launcher's Mods tab: add mods, switch them on and play" width="720">
-</p>
+## Build it yourself
 
-**Guides:** [Level editor](https://git.openrac.dev/OpenRAC/openrac-editor/src/branch/main/docs/LEVEL_EDITOR.md) · [Mod SDK](docs/port/MODS.md)
+See [port/ios/README.md](port/ios/README.md). You need a Mac with Xcode and an Apple ID.
 
-## Help out
+For technical details (simulator builds, how the `.ipa` is made, what every flag does), see [docs/port/IOS.md](docs/port/IOS.md).
 
-Test and report bugs, decompile functions, or work on the launcher, the port or the editor.
-To work from a checkout:
+## Credits
 
-```sh
-git clone https://git.openrac.dev/OpenRAC/OpenRAC.git && cd OpenRAC
-python3 tools/sources.py init      # each game's decomp at its pinned commit, with OpenRAC's patches
-```
+Built on top of [OpenRAC](https://github.com/OpenRAC/OpenRAC) and [SubhanHabib/OpenRAC-iOS](https://github.com/SubhanHabib/OpenRAC-iOS).
 
-Run `python3 tools/sources.py init` again after every pull. What the decomps are and how to change
-them: [docs/SOURCES.md](docs/SOURCES.md). Open pull requests on
-[git.openrac.dev](https://git.openrac.dev/OpenRAC/OpenRAC), against `develop`.
+Also uses:
 
-**Start here:** [Developer guide](docs/DEVELOPING.md) · [Contributing](CONTRIBUTING.md) · [Sourcing policy](docs/policy/SOURCING.md) · [All docs](docs/README.md)
+- [rac3-decomp](https://git.openrac.dev/OpenRAC/rac3-decomp), the Ratchet & Clank: Up Your Arsenal decompilation
+- [MoltenVK](https://github.com/KhronosGroup/MoltenVK), to run Vulkan on Metal
+- [SDL](https://github.com/libsdl-org/SDL)
+- [Python-Apple-support](https://github.com/beeware/Python-Apple-support) by BeeWare, to run the disc setup on the device
 
-## Star History
+**See:** [CREDITS.md](CREDITS.md) · [LICENSE.md](LICENSE.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-<a href="https://www.repostars.dev/?repos=OpenRAC/OpenRAC&theme=noir&palette=ember&colors=OpenRAC/OpenRAC:e8a217&marks=true">
-  <img src="https://repostars.dev/api/embed?repo=OpenRAC%2FOpenRAC&theme=noir" alt="OpenRAC's GitHub stars over time" width="720">
-</a>
-
-## Credits and license
-
-OpenRAC brings several decompilation projects together.
-
-**See:** [Credits](CREDITS.md) · [Sources](docs/SOURCES.md) · [Licenses](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
-
-OpenRAC is an unofficial fan project, not affiliated with or endorsed by the owners of Ratchet & Clank. All trademarks belong to their owners, as the [trademark notice](LICENSE.md#trademarks) says in full.
+This is an unofficial fan project. It isn't affiliated with or endorsed by the owners of Ratchet & Clank. All trademarks belong to their owners.

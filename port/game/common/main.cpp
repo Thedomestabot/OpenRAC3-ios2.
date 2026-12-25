@@ -94,9 +94,6 @@
 #include "polaris/features/scene/moby_pose.h"
 #include "settings.h"
 #endif
-#if defined(OPENRAC_IOS)
-#include "platform/ios.h"
-#endif
 #if defined(OPENRAC_ANDROID_ACTIVITY) || defined(OPENRAC_IOS)
 // The game as Android's activity loads it (libopenrac-<id>.so): main is SDL_main, which SDL's
 // activity calls with the arguments the launcher gave it. The executable beside it
@@ -1475,17 +1472,7 @@ int play(bool mods_loaded) {
 // game's main is not known; a level check or an interface export returns its own result.
 int main(int argc, char** argv) {
 #if defined(OPENRAC_IOS)
-    auto ios_arguments = openrac::platform::ios_arguments();
-    std::vector<char*> ios_argv;
-
-    // The app's arguments stand in for a command line, which iOS does not give.
-    for (auto& argument : ios_arguments) {
-        ios_argv.push_back(argument.data());
-    }
-
-    argc = static_cast<int>(ios_argv.size());
-    ios_argv.push_back(nullptr);
-    argv = ios_argv.data();
+    openrac::program::ios_arguments(argc, argv);
 #endif
     profiling::thread_name("Game");
 #if defined(_WIN32)

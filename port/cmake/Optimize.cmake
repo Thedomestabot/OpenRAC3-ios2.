@@ -10,21 +10,27 @@
 # Makes the archives with LLVM's own archiver, the compiler's version, when it is there.
 macro(openrac_llvm_archiver)
   # Searched here too, not only taken from CMake's compiler checks: a build directory
-  # configured before llvm-ar was installed keeps those checks' answer.
+  # configured before llvm-ar was installed keeps those checks' answer. NO_CMAKE_FIND_ROOT_PATH
+  # lets cross-builds (iOS) still find the host's Homebrew/toolchain llvm-ar.
   string(REGEX MATCH "^[0-9]+" llvm_major "${CMAKE_CXX_COMPILER_VERSION}")
   get_filename_component(llvm_bin "${CMAKE_CXX_COMPILER}" REALPATH)
   get_filename_component(llvm_bin "${llvm_bin}" DIRECTORY)
-  find_program(OPENRAC_LLVM_AR NAMES llvm-ar-${llvm_major} llvm-ar HINTS "${llvm_bin}")
-  find_program(OPENRAC_LLVM_RANLIB NAMES llvm-ranlib-${llvm_major} llvm-ranlib HINTS "${llvm_bin}")
+  find_program(OPENRAC_LLVM_AR NAMES llvm-ar-${llvm_major} llvm-ar
+    HINTS "${llvm_bin}" /opt/homebrew/opt/llvm/bin /usr/local/opt/llvm/bin
+    NO_CMAKE_FIND_ROOT_PATH)
+  find_program(OPENRAC_LLVM_RANLIB NAMES llvm-ranlib-${llvm_major} llvm-ranlib
+    HINTS "${llvm_bin}" /opt/homebrew/opt/llvm/bin /usr/local/opt/llvm/bin
+    NO_CMAKE_FIND_ROOT_PATH)
   if(OPENRAC_LLVM_AR AND OPENRAC_LLVM_RANLIB)
-    set(CMAKE_AR "${OPENRAC_LLVM_AR}")
-    set(CMAKE_RANLIB "${OPENRAC_LLVM_RANLIB}")
+    set(CMAKE_AR "${OPENRAC_LLVM_AR}" CACHE FILEPATH "LLVM archiver" FORCE)
+    set(CMAKE_RANLIB "${OPENRAC_LLVM_RANLIB}" CACHE FILEPATH "LLVM ranlib" FORCE)
+    message(STATUS "Archiver: ${CMAKE_AR}")
   endif()
 endmacro()
 
 # Apple's ar takes no response file, which CMake lists a big game's objects in (Up Your Arsenal
-# with its multiplayer game: "ar: @...rsp: No such file or directory").
-if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+# with its multiplayer game: "ar: @...rsp: No such file or directory"). Applies on macOS and iOS.
+if(APPLE)
   openrac_llvm_archiver()
 endif()
 

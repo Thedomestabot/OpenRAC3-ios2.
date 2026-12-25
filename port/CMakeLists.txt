@@ -110,6 +110,10 @@ include(WindowsVersionInfo)
 if(ANDROID)
   include(Android)
 endif()
+# iOS (the ios-simulator and ios-device presets): docs/port/IOS.md.
+if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
+  include(IOS)
+endif()
 
 enable_testing()
 
