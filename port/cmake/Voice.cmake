@@ -8,9 +8,14 @@ FetchContent_Declare(miniaudio
   URL_HASH SHA256=6b376c7fbb1352ba1e0e432ab66069b335ea9405e45cb6c30b97ef0f3c9c3e0e
   DOWNLOAD_NAME miniaudio.h DOWNLOAD_NO_EXTRACT TRUE)
 FetchContent_MakeAvailable(miniaudio)
-file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/generated/voice_miniaudio.c"
+if(OPENRAC_IOS)
+  set(openrac_miniaudio_src "${CMAKE_CURRENT_BINARY_DIR}/generated/voice_miniaudio.m")
+else()
+  set(openrac_miniaudio_src "${CMAKE_CURRENT_BINARY_DIR}/generated/voice_miniaudio.c")
+endif()
+file(CONFIGURE OUTPUT "${openrac_miniaudio_src}"
      CONTENT "#define MINIAUDIO_IMPLEMENTATION\n#include <miniaudio.h>\n" @ONLY)
-add_library(openrac_miniaudio STATIC "${CMAKE_CURRENT_BINARY_DIR}/generated/voice_miniaudio.c")
+add_library(openrac_miniaudio STATIC "${openrac_miniaudio_src}")
 target_include_directories(openrac_miniaudio SYSTEM PUBLIC "${miniaudio_SOURCE_DIR}")
 target_compile_definitions(openrac_miniaudio PUBLIC MA_NO_ENGINE MA_NO_RESOURCE_MANAGER
   MA_NO_NODE_GRAPH MA_NO_DECODING MA_NO_ENCODING MA_NO_GENERATION)
@@ -18,6 +23,9 @@ target_link_libraries(openrac_miniaudio PRIVATE ${CMAKE_DL_LIBS} Threads::Thread
 if(APPLE)
   target_link_libraries(openrac_miniaudio PRIVATE "-framework CoreAudio" "-framework AudioToolbox"
     "-framework CoreFoundation")
+  if(OPENRAC_IOS)
+    target_link_libraries(openrac_miniaudio PRIVATE "-framework AVFoundation")
+  endif()
 endif()
 
 option(OPENRAC_SYSTEM_OPUS "Use a locally installed Opus 1.6.1 for voice" OFF)

@@ -28,13 +28,14 @@ concurrency:
 jobs:
   ipa:
     runs-on: macos-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       CMAKE_C_COMPILER_LAUNCHER: ccache
       CMAKE_CXX_COMPILER_LAUNCHER: ccache
-      CCACHE_MAXSIZE: 2G
+      CCACHE_MAXSIZE: 4G
       CCACHE_COMPRESS: "1"
+      OPENRAC_COMPILE_JOBS: "3"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -243,6 +243,21 @@ def connected_device(given: str | None) -> tuple[str, str]:
     return ready[0]["identifier"], ready[0]["hardwareProperties"]["udid"]
 
 
+def find_llvm_archiver() -> tuple[Path, Path] | None:
+    """llvm-ar and llvm-ranlib for archiving large static libraries with Ninja response files."""
+    candidates = [
+        Path("/opt/homebrew/opt/llvm/bin"),
+        Path("/usr/local/opt/llvm/bin"),
+    ]
+    if on_path := shutil.which("llvm-ar"):
+        candidates.insert(0, Path(on_path).parent)
+    for folder in candidates:
+        ar, ranlib = folder / "llvm-ar", folder / "llvm-ranlib"
+        if ar.is_file() and ranlib.is_file():
+            return ar, ranlib
+    return None
+
+
 def configure_and_build(game: str, preset: str, framework: Path, disc: Path | None,
                         sign: tuple[str, Path] | None, bundle_id: str | None,
                         python: Path | None = None) -> Path:
@@ -251,6 +266,8 @@ def configure_and_build(game: str, preset: str, framework: Path, disc: Path | No
                f"-DOPENRAC_IOS_GAME={game}",
                f"-DOPENRAC_{game.upper().replace('-', '_')}_RETAIL_IMAGE={disc or ''}",
                f"-DOPENRAC_IOS_PYTHON_XCFRAMEWORK={python or ''}"]
+    if archiver := find_llvm_archiver():
+        defines += [f"-DCMAKE_AR={archiver[0]}", f"-DCMAKE_RANLIB={archiver[1]}"]
     if sign is not None:
         defines += [f"-DOPENRAC_IOS_SIGN_IDENTITY={sign[0]}", f"-DOPENRAC_IOS_PROFILE={sign[1]}"]
     else:
