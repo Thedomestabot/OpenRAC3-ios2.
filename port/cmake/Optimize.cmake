@@ -21,12 +21,16 @@ macro(openrac_llvm_archiver)
   find_program(OPENRAC_LLVM_RANLIB NAMES llvm-ranlib-${llvm_major} llvm-ranlib
     HINTS "${llvm_bin}" /opt/homebrew/opt/llvm/bin /usr/local/opt/llvm/bin
     NO_CMAKE_FIND_ROOT_PATH)
-  if(OPENRAC_LLVM_AR AND OPENRAC_LLVM_RANLIB)
+  if(OPENRAC_LLVM_AR)
     set(CMAKE_AR "${OPENRAC_LLVM_AR}" CACHE FILEPATH "LLVM archiver" FORCE)
-    set(CMAKE_RANLIB "${OPENRAC_LLVM_RANLIB}" CACHE FILEPATH "LLVM ranlib" FORCE)
     set(CMAKE_AR "${OPENRAC_LLVM_AR}")
-    set(CMAKE_RANLIB "${OPENRAC_LLVM_RANLIB}")
-    message(STATUS "Archiver: ${CMAKE_AR}")
+    # Keep Apple's /usr/bin/ranlib on macOS/iOS: mbedTLS passes Apple-specific flags
+    # (-no_warning_for_no_symbols) that llvm-ranlib rejects, while ranlib never takes @...rsp.
+    if(NOT APPLE AND OPENRAC_LLVM_RANLIB)
+      set(CMAKE_RANLIB "${OPENRAC_LLVM_RANLIB}" CACHE FILEPATH "LLVM ranlib" FORCE)
+      set(CMAKE_RANLIB "${OPENRAC_LLVM_RANLIB}")
+    endif()
+    message(STATUS "Archiver: ${CMAKE_AR} (ranlib: ${CMAKE_RANLIB})")
   endif()
 endmacro()
 
